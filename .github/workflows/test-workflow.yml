@@ -1,0 +1,19 @@
+name: TestWorkflow
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "**/*.md"
+      - "*.sh"
+      - "Dockerfile"
+
+jobs:
+  test:
+    container:
+      image: rust:1.100.1-slim-bookworm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test
