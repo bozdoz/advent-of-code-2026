@@ -1,4 +1,4 @@
-FROM rust:1.100.1-slim-bookworm
+FROM rust:1.100.0-slim-bookworm
 
 WORKDIR /app
 
