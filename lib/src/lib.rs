@@ -97,26 +97,17 @@ impl<T> Grid<T> {
     }
 }
 
-// token trees below
+// Parenthesize compound operands so each matches a single token tree.
 #[macro_export]
 macro_rules! tup {
-    // unfortunate; can't use `state.position` as a `tt`
-    ($lhs:expr, $op:tt, $rhs:expr) => {
-        {
-            ($lhs.0 $op $rhs.0, $lhs.1 $op $rhs.1)
-        }
-    };
-    ($lhs:tt $op:tt $rhs:tt) => {
-        {
-            ($lhs.0 $op $rhs.0, $lhs.1 $op $rhs.1)
-        }
-    };
+    ($lhs:tt $op:tt $rhs:tt) => {{
+        let (lhs, rhs) = ($lhs, $rhs);
+        (lhs.0 $op rhs.0, lhs.1 $op rhs.1)
+    }};
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-
     #[test]
     fn test_tup_add() {
         assert_eq!(tup!((1, 2) + (2, 3)), (3, 5));
@@ -129,6 +120,23 @@ mod tests {
         }
         let a = State { position: (3, 5) };
 
-        assert_eq!(tup!(a.position, *, (2, 3)), (6, 15));
+        assert_eq!(tup!((a.position) * (2, 3)), (6, 15));
+    }
+
+    #[test]
+    fn test_tup_evaluates_each_operand_once() {
+        let mut lhs_calls = 0;
+        let mut rhs_calls = 0;
+        let mut lhs = || {
+            lhs_calls += 1;
+            (lhs_calls, lhs_calls * 10)
+        };
+        let mut rhs = || {
+            rhs_calls += 1;
+            (rhs_calls * 2, rhs_calls * 20)
+        };
+
+        assert_eq!(tup!((lhs()) + (rhs())), (3, 30));
+        assert_eq!((lhs_calls, rhs_calls), (1, 1));
     }
 }

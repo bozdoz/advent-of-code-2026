@@ -8,9 +8,9 @@ Continuing the tradition: https://github.com/bozdoz/advent-of-code-2025
 
 Test: `cargo test`
 
-Run: `cd day-01 && cargo run`
+Create a day: `./createDay.sh 01` (Cargo adds it to the workspace).
 
-New: `./createDay.sh 02`
+Run a created day: `cd day-01 && cargo run`
 
 To download puzzle inputs, create `session.sh` with `COOKIE="Cookie: session=your-session-cookie"`.
 
