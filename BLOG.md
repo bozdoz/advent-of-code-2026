@@ -1,4 +1,38 @@
 
+### Day 3
+
+**Difficulty: 2/10 ★★☆☆☆☆☆☆☆☆**
+
+**Time: 1hr**
+
+**Run Time: ~12ms**
+
+For part one, I looked for two `#` characters in the same row, then checked that same distance below both for the other two corners.
+
+For part two, I searched a slightly smaller box to the right and below from the found '#'. Once I had a pair of corners, I rotated the difference between them to find the remaining corners.  Just eyeballing it, I realized the rotation was just `(diff.1, -diff.0)`:
+
+```rust
+// transposed!
+diff = (diff.1, -diff.0);
+cur = tup!(cur + diff);
+```
+
+`tup!` is my macro for tuple math from 2024.
+
+TIL a `return` inside a block expression returns from the whole function, but seemingly only after the outer block. I also couldn't adjust this by adding a block expression label and breaking with `break 'label value`; again, not sure why.
+
+I had to use a labelled loop and break, which I find awful:
+
+```rust
+if grid.get(cur) != Some(&'#') {
+    continue 'iter;
+}
+```
+
+I also would have liked to only store the '#' parts as it would mean less to iterate, but I leveraged 2024's `Grid` functions, which helped me solve part 1 in 10 min, so that's still great.
+
+I thought today was very straightforward; really the challenge was coming up with the rotation concept, which seemed simple.
+
 ### Day 2
 
 **Difficulty: 1/10 ★☆☆☆☆☆☆☆☆☆**

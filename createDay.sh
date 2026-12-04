@@ -42,11 +42,11 @@ cat > src/main.rs <<EOF
 use std::{ time::Instant, fs };
 use lib::get_part;
 
-fn part_one() -> usize {
+fn part_one(input: &str) -> usize {
     0
 }
 
-fn part_two() -> usize {
+fn part_two(input: &str) -> usize {
     0
 }
 
@@ -56,13 +56,13 @@ fn main() {
     let data = fs::read_to_string("./src/input.txt").unwrap();
 
     if one {
-        let now = Instant::now();
+        let now = Instant::now(&data);
         let ans = part_one();
         println!("Part one: {:?} {:?}", ans, now.elapsed());
     }
 
     if two {
-        let now = Instant::now();
+        let now = Instant::now(&data);
         let ans = part_two();
         println!("Part two: {:?} {:?}", ans, now.elapsed());
     }
@@ -78,14 +78,14 @@ mod tests {
 
     #[test]
     fn test_part_one() {
-        let ans = part_one();
+        let ans = part_one(EXAMPLE);
 
         assert_eq!(ans, 0);
     }
 
     #[test]
     fn test_part_two() {
-        let ans = part_two();
+        let ans = part_two(EXAMPLE);
 
         assert_eq!(ans, 0);
     }
