@@ -56,14 +56,14 @@ fn main() {
     let data = fs::read_to_string("./src/input.txt").unwrap();
 
     if one {
-        let now = Instant::now(&data);
-        let ans = part_one();
+        let now = Instant::now();
+        let ans = part_one(&data);
         println!("Part one: {:?} {:?}", ans, now.elapsed());
     }
 
     if two {
-        let now = Instant::now(&data);
-        let ans = part_two();
+        let now = Instant::now();
+        let ans = part_two(&data);
         println!("Part two: {:?} {:?}", ans, now.elapsed());
     }
 

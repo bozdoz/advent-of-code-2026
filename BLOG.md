@@ -1,4 +1,55 @@
 
+### Day 4
+
+**Difficulty: 3/10 ★★★☆☆☆☆☆☆☆**
+
+**Time: 2hr**
+
+**Run Time: 200ms**
+
+For part one, I grouped the strings into smallest patterns first: testing groups of 2, then 3, etc:
+
+```rust
+let mut groups: Vec<String> = vec![String::new(); num];
+
+pattern.chars().enumerate().for_each(|(i, c)| {
+    groups[i % num].push(c);
+});
+```
+
+Each group was valid if it contained at most one distinct character other than `?`.
+
+```rust
+for letter in letters {
+    if letter == '?' {
+        continue
+    }
+    if c != '?' && letter != c {
+        // two chars are invalid
+        return None
+    }
+    c = letter;
+}
+
+Some(c)
+```
+
+I like working with `Option`, since it was easy to combine them back into a string while also checking for validity (otherwise `collect` returns `None`):
+
+```rust
+// collect requires all Options to be Some; otherwise returns None 
+let all_valid: Option<String> = groups.iter()
+    .map(|s| pattern_checker(s))
+    .collect();
+
+// here's that weird if let thing
+if let Some(answer) = all_valid {
+    return answer;
+}
+```
+
+Today felt familiar, so I actually looked through old code for [Day 12 2023](https://github.com/bozdoz/advent-of-code-2023/blob/master/day-12/src/main.rs) where I did a bfs.  I didn't want to do that today, and am glad I didn't have to.
+
 ### Day 3
 
 **Difficulty: 2/10 ★★☆☆☆☆☆☆☆☆**

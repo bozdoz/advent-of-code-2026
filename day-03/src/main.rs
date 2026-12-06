@@ -54,17 +54,17 @@ fn part_two(input: &str) -> usize {
                             // (2, -4)
                             // (-4, -2)
                             // rotate is transposed * (1, -1)
-                            for _ in 0..2 {
-                                // println!("{:?}", diff);
+                            let valid = (0..2).all(|_| {
                                 // transposed
                                 diff = (diff.1, -diff.0);
                                 cur = tup!(cur + diff);
                                 
-                                if grid.get(cur) != Some(&'#') {
-                                    continue 'iter;
-                                }
+                                grid.get(cur) == Some(&'#')
+                            });
+                            
+                            if valid {
+                                squares += 1;
                             }
-                            squares += 1;
                         }
                     }
                 }
