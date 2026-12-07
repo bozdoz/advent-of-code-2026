@@ -1,4 +1,44 @@
 
+### Day 5
+
+**Difficulty: 4/10 ★★★★☆☆☆☆☆☆**
+
+**Time: 3hrs**
+
+**Run Time: 3.5ms**
+
+Enums in rust were great for the input data:
+
+```rust
+enum Button<'a> {
+    Append(usize),
+    Mul(usize),
+    Div(usize),
+    Replace(&'a str, &'a str),
+    Oct,
+    Bksp,
+}
+```
+
+I didn't know how to get an octal, so I got chatgpt to give me a function.  These lifetimes on the slices are always a nuisance to setup.
+
+Gist of the bfs was to store states as [presses, value], and add 0 to the HashSet immediately so we can filter out later presses that turn into 0.
+
+```rust
+// [presses, value]
+let mut queue: VecDeque<[usize; 2]> = VecDeque::new();
+let mut values = HashSet::from([0]);
+
+// get 1st button presses before we start the loop
+for button in buttons {
+    queue.push_back([1, button.press(0)]);
+}
+```
+
+Useful detail: `HashSet::insert` returns `true` when the value is new, so inserting also checks whether I've seen it already. Not sure if previous years I did that or not.
+
+I thought today was straight forward, and actually spent too much time remembering enums, and fighting with borrowing and lifetimes.
+
 ### Day 4
 
 **Difficulty: 3/10 ★★★☆☆☆☆☆☆☆**
