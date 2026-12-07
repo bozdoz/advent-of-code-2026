@@ -1,17 +1,15 @@
 #![allow(unused)]
 
-use std::{ cmp::Ordering, collections::HashMap, fs, time::Instant };
 use lib::get_part;
+use std::{cmp::Ordering, collections::HashMap, fs, time::Instant};
 
 fn get_ordered(input: &str, ordering: Ordering) -> impl Iterator<Item = usize> {
     let mut counts = HashMap::new();
-    
+
     input.lines().for_each(|x| {
-        counts.entry(x)
-            .and_modify(|count| *count += 1)
-            .or_insert(1);
+        counts.entry(x).and_modify(|count| *count += 1).or_insert(1);
     });
-    
+
     // gt needs 0, lt needs max
     let initial = {
         if ordering == Ordering::Greater {
@@ -21,9 +19,9 @@ fn get_ordered(input: &str, ordering: Ordering) -> impl Iterator<Item = usize> {
         }
     };
     let mut top = vec![("", initial); 3];
-    
+
     // println!("{:?}", &counts);
-    
+
     for count in counts {
         for i in 0..3 {
             if count.1.cmp(&top[i].1) == ordering {
@@ -36,23 +34,16 @@ fn get_ordered(input: &str, ordering: Ordering) -> impl Iterator<Item = usize> {
     }
 
     // println!("{:?}", top);
-    top.into_iter().map(|x| {
-        x.0.parse::<usize>().expect("Thought it was a number")
-    })
+    top.into_iter()
+        .map(|x| x.0.parse::<usize>().expect("Thought it was a number"))
 }
 
 fn part_one(input: &str) -> usize {
-    get_ordered(input, Ordering::Greater)
-        .fold(1, |acc, x| {
-            acc * x
-        })
+    get_ordered(input, Ordering::Greater).fold(1, |acc, x| acc * x)
 }
 
 fn part_two(input: &str) -> usize {
-    get_ordered(input, Ordering::Less)
-        .fold(1, |acc, x| {
-            acc * x
-        })
+    get_ordered(input, Ordering::Less).fold(1, |acc, x| acc * x)
 }
 
 fn main() {

@@ -1,7 +1,7 @@
 #![allow(unused)]
 
-use std::{ cmp::Ordering, fs, time::Instant };
 use lib::get_part;
+use std::{cmp::Ordering, fs, time::Instant};
 
 enum Color {
     R,
@@ -21,7 +21,7 @@ impl Color {
             'g' => Self::G,
             'b' => Self::B,
             'v' => Self::V,
-            other => panic!("WHOA, newline? something else? {other:?}")
+            other => panic!("WHOA, newline? something else? {other:?}"),
         }
     }
 }
@@ -56,7 +56,7 @@ fn part_one(input: &str) -> usize {
     steps as usize
 }
 
-// sort is: R is always first, 
+// sort is: R is always first,
 // then needs reverse order of the enum above
 fn program_sort(input: &str) -> String {
     let mut chars: Vec<char> = input.chars().collect();
@@ -65,7 +65,7 @@ fn program_sort(input: &str) -> String {
         (&a, _) if a == 'r' => Ordering::Less,
         (_, &b) if b == 'r' => Ordering::Greater,
         (&a, &b) => (Color::from_char(b) as usize).cmp(&(Color::from_char(a) as usize)),
-        _ => Ordering::Equal
+        _ => Ordering::Equal,
     });
 
     // println!("{:?}", chars);
@@ -114,9 +114,9 @@ mod tests {
 
     #[test]
     fn test_more_part_one() {
-        assert_eq!(part_one("roygbv"), 11);   
-        assert_eq!(part_one("vbgyor"), 30);   
-        assert_eq!(part_one("vvvvvv"), 35);   
+        assert_eq!(part_one("roygbv"), 11);
+        assert_eq!(part_one("vbgyor"), 30);
+        assert_eq!(part_one("vvvvvv"), 35);
     }
 
     #[test]

@@ -1,7 +1,7 @@
 #![allow(unused)]
 
-use std::{ time::Instant, fs };
 use lib::{Grid, get_part, tup};
+use std::{fs, time::Instant};
 
 fn part_one(input: &str) -> usize {
     let grid = Grid::new_with_chars(input);
@@ -12,16 +12,17 @@ fn part_one(input: &str) -> usize {
         for col in 0..grid.width {
             if let Some('#') = grid.get((row, col)) {
                 // iterate the rest of the row for more
-                for c in col+1..grid.width {
+                for c in col + 1..grid.width {
                     if let Some('#') = grid.get((row, c)) {
                         let size = c - col;
-                        let bl = (row+size, col);
-                        let br = (row+size, col+size);
+                        let bl = (row + size, col);
+                        let br = (row + size, col + size);
 
                         // check the same distance vertically for both:
-                        if let Some('#') = grid.get(bl) && 
-                           let Some('#') = grid.get(br) {
-                            squares += 1; 
+                        if let Some('#') = grid.get(bl)
+                            && let Some('#') = grid.get(br)
+                        {
+                            squares += 1;
                         }
                     }
                 }
@@ -41,8 +42,8 @@ fn part_two(input: &str) -> usize {
         for col in 0..grid.width {
             if grid.get((row, col)) == Some(&'#') {
                 // search right and down, not left or up
-                for i in row..grid.height-1 {
-                    'iter: for j in col+1..grid.width {
+                for i in row..grid.height - 1 {
+                    'iter: for j in col + 1..grid.width {
                         if grid.get((i, j)) == Some(&'#') {
                             // NOTE: I wanted a block expression, but it wouldn't work...
 
@@ -58,10 +59,10 @@ fn part_two(input: &str) -> usize {
                                 // transposed
                                 diff = (diff.1, -diff.0);
                                 cur = tup!(cur + diff);
-                                
+
                                 grid.get(cur) == Some(&'#')
                             });
-                            
+
                             if valid {
                                 squares += 1;
                             }
@@ -111,8 +112,7 @@ mod tests {
         assert_eq!(ans, 5);
     }
 
-    const EXAMPLE_SIMPLE: &str =
-"....#..
+    const EXAMPLE_SIMPLE: &str = "....#..
 .......
 #......
 .......
@@ -131,8 +131,7 @@ mod tests {
         assert_eq!(ans, 1);
     }
 
-    const EXAMPLE_TWO: &str = 
-"#.###
+    const EXAMPLE_TWO: &str = "#.###
 .##.#
 ##.##
 .#.#.

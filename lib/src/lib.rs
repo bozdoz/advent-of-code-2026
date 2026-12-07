@@ -27,8 +27,8 @@ pub fn get_part() -> (bool, bool) {
 // (r, c) differences, clockwise
 pub const DIRS: [(isize, isize); 4] = [
     (-1, 0), // top
-    (0, 1), // right
-    (1, 0), // bottom
+    (0, 1),  // right
+    (1, 0),  // bottom
     (0, -1), // left
 ];
 
@@ -57,16 +57,14 @@ impl<T> Grid<T> {
 
 impl Grid<char> {
     pub fn new_with_chars(data: &str) -> Self {
-        Grid::_get_grid(data, |l| { l.chars().collect::<Vec<_>>() })
+        Grid::_get_grid(data, |l| l.chars().collect::<Vec<_>>())
     }
 }
 
 impl Grid<u32> {
     pub fn new_with_u32(data: &str) -> Self {
         Grid::_get_grid(data, |l| {
-            l.chars()
-                .filter_map(|c| c.to_digit(10))
-                .collect::<Vec<_>>()
+            l.chars().filter_map(|c| c.to_digit(10)).collect::<Vec<_>>()
         })
     }
 }
@@ -89,11 +87,7 @@ impl<T> Grid<T> {
         self.cells
             .iter()
             .enumerate()
-            .flat_map(|(r, row)| {
-                row.iter()
-                    .enumerate()
-                    .map(move |(c, cell)| (r, c, cell))
-            })
+            .flat_map(|(r, row)| row.iter().enumerate().map(move |(c, cell)| (r, c, cell)))
     }
 }
 

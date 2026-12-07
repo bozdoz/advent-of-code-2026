@@ -1,22 +1,22 @@
 #![allow(unused)]
 
-use std::{ collections::HashSet, fs, time::Instant };
 use lib::get_part;
+use std::{collections::HashSet, fs, time::Instant};
 
 // valid if pat doesn't have more than one unique char other than '?'
 fn pattern_checker(pat: &str) -> Option<char> {
     let mut letters = pat.chars();
     let mut c: char = letters.next().expect("first letter");
 
-    // not sure if this is more performant than 
+    // not sure if this is more performant than
     // a hashset and a check for two chars
     for letter in letters {
         if letter == '?' {
-            continue
+            continue;
         }
         if c != '?' && letter != c {
             // two chars are invalid
-            return None
+            return None;
         }
         c = letter;
     }
@@ -30,16 +30,14 @@ fn pattern_finder(pat: &str) -> String {
     // try to match in groups of 2,3,4... stopping when all are valid
     for num in 1..pat.len() {
         let mut groups: Vec<String> = vec![String::new(); num];
-    
+
         pat.chars().enumerate().for_each(|(i, c)| {
             groups[i % num].push(c);
         });
 
-        // collect requires all Options to be Some; otherwise returns None 
-        let all_valid: Option<String> = groups.iter()
-            .map(|s| pattern_checker(s))
-            .collect();
-    
+        // collect requires all Options to be Some; otherwise returns None
+        let all_valid: Option<String> = groups.iter().map(|s| pattern_checker(s)).collect();
+
         if let Some(answer) = all_valid {
             return answer;
         }
@@ -50,7 +48,8 @@ fn pattern_finder(pat: &str) -> String {
 }
 
 fn part_one(input: &str) -> usize {
-    input.trim()
+    input
+        .trim()
         .lines()
         .map(|pat| pattern_finder(pat).len())
         .sum()
