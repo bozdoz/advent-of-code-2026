@@ -94,6 +94,12 @@ impl<T> Grid<T> {
 // Parenthesize compound operands so each matches a single token tree.
 #[macro_export]
 macro_rules! tup {
+    // fun, this should come before op:tt so it matches first
+    ($lhs:tt += $rhs:expr) => {{
+        let (lhs, rhs) = (&mut $lhs, $rhs);
+        lhs.0 += rhs.0;
+        lhs.1 += rhs.1;
+    }};
     ($lhs:tt $op:tt $rhs:tt) => {{
         let (lhs, rhs) = ($lhs, $rhs);
         (lhs.0 $op rhs.0, lhs.1 $op rhs.1)
@@ -105,6 +111,16 @@ mod tests {
     #[test]
     fn test_tup_add() {
         assert_eq!(tup!((1, 2) + (2, 3)), (3, 5));
+    }
+
+    #[test]
+    fn test_tup_add_assign() {
+        let mut cur = (3, 5);
+        let d = (-1, 2);
+
+        tup!(cur += d);
+
+        assert_eq!(cur, (2, 7));
     }
 
     #[test]

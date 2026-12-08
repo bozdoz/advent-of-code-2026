@@ -1,3 +1,81 @@
+### Day 6
+
+**Difficulty: 7/10 ★★★★★★★☆☆☆**
+
+**Time: 4hrs**
+
+**Run Time: 2ms**
+
+My starting idea was to start on the perimeter and circle inwards, peeling off one ring at a time until I reach the middle.
+
+I started with `HashMap<&str, HashSet<&str>>` but moved it to `usize`, mostly due to later using a `[usize; 2]` for distance and id. Maybe could have been a tuple?  Definitely.
+
+I had to copy ids to insert in both directions, with `.clone()`:
+
+```rust
+let mut ids = line
+    .split(&['-', ','])
+    .map(|id| id.parse::<usize>().expect("Node ID to be a number!"));
+let start = ids.next().expect("start");
+
+let mut copies = ids.clone();
+
+nodes.entry(start).or_default().extend(ids);
+
+for copy in copies {
+    nodes.entry(copy).or_default().insert(start);
+}
+```
+
+For the first ring, I'm treating nodes with fewer than four neighbours as the perimeter:
+
+```rust
+let mut perimeter: HashSet<usize> = nodes
+    .iter()
+    .filter_map(|(k, v)| if (v.len() < 4) { Some(*k) } else { None })
+    .collect();
+```
+
+After marking the current ring visited, I swap the sets and keep moving inward while more than one node remains unvisited:
+
+```rust
+std::mem::swap(&mut next, &mut perimeter);
+```
+
+For part two, I use a BFS from nodes 1, 2 and 3 to the target, to get the distances; my impression was that I could triangulate the node based on that.  
+
+The idea is that the target *SHOULD* sit at the intersection of all three sets:
+
+```rust
+let shared = one_coords
+    .intersection(&two_coords)
+    .filter(|x| thr_coords.contains(*x))
+    .collect::<HashSet<_>>();
+```
+
+The example had one match, but the full input had 18.
+
+After trying candidates, I found that the fourth one in that order was accepted. 
+
+Otherwise, I'm not yet sure how to accurately determine which of the matched nodes (along a shared diagonal), is the correct coordinate.
+
+I also updated `tup!` to support updating: `tup!(cur += d)`.
+
+```rust
+#[macro_export]
+macro_rules! tup {
+    // fun, this should come before op:tt so it matches first
+    ($lhs:tt += $rhs:expr) => {{
+        let (lhs, rhs) = (&mut $lhs, $rhs);
+        lhs.0 += rhs.0;
+        lhs.1 += rhs.1;
+    }};
+    ($lhs:tt $op:tt $rhs:tt) => {{
+        let (lhs, rhs) = ($lhs, $rhs);
+        (lhs.0 $op rhs.0, lhs.1 $op rhs.1)
+    }};
+}
+```
 
 ### Day 5
 
