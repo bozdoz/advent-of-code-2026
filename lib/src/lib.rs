@@ -106,8 +106,54 @@ macro_rules! tup {
     }};
 }
 
+/// Extract fields separated by literal strings. `str` borrows a slice of the
+/// input and `isize` parses a signed integer. A missing separator or invalid
+/// integer returns `None`.
+///
+/// ```
+/// use lib::scan;
+///
+/// let line = "B is +17,-161 from A";
+/// assert_eq!(
+///     scan!(line, str " is " isize "," isize " from " str),
+///     Some(("B", 17, -161, "A")),
+/// );
+/// ```
+///
+/// @author Codex
+#[macro_export]
+macro_rules! scan {
+    ($input:expr, $($pattern:tt)+) => {{
+        let input: &str = $input;
+        (|| $crate::scan!(@fields input; (); $($pattern)+))()
+    }};
+    (@fields $input:ident; ($($fields:ident,)*); $kind:ident $separator:literal $($rest:tt)+) => {{
+        let (field, remaining) = $input.split_once($separator)?;
+        let field = $crate::scan!(@parse $kind, field);
+        $crate::scan!(@fields remaining; ($($fields,)* field,); $($rest)+)
+    }};
+    (@fields $input:ident; ($($fields:ident,)*); $kind:ident) => {
+        Some(($($fields,)* $crate::scan!(@parse $kind, $input),))
+    };
+    (@parse str, $field:ident) => {
+        $field
+    };
+    (@parse isize, $field:ident) => {
+        $field.parse::<isize>().ok()?
+    };
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn test_scan_signed_offsets() {
+        let line = "B is +17,-161 from A";
+        assert_eq!(
+            scan!(line, str " is " isize "," isize " from " str),
+            Some(("B", 17, -161, "A")),
+        );
+    }
+
     #[test]
     fn test_tup_add() {
         assert_eq!(tup!((1, 2) + (2, 3)), (3, 5));

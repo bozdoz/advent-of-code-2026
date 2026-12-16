@@ -1,3 +1,13 @@
+### Day 7
+
+**Difficulty: /10**
+
+**Time: 6hrs**
+
+**Run Time:**
+
+I added a `seen` map to keep track of which pieces I'm visiting in my DFS. I still seem to be getting stuck in infinite loops in part 2, but it's no longer panicking.  I think I need linear alegra...
+
 ### Day 6
 
 **Difficulty: 7/10 ★★★★★★★☆☆☆**
